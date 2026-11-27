@@ -1,24 +1,22 @@
-# دليل بناء وتثبيت تطبيق TFARAJ TV على Google TV و Smart TV
+# دليل بناء تطبيق TFARAJ TV
 
-تم تحويل مشروع **TFARAJ** إلى تطبيق تلفاز ذكي متكامل يعمل بواجهة **10-Foot** وتحكم الريموت كنترول (**D-Pad**).
+المشروع الحالي يحتوي على نسخة **Android TV / Google TV**.
 
----
+## المنصات المعتمدة في توزيع TFARAJ
+- **Android:** تطبيق الهواتف والأجهزة اللوحية `tfaraj.apk`.
+- **Windows:** تطبيق الكمبيوتر `tfarajTV.exe`.
+- **Android TV / Google TV:** تطبيق التلفاز `tfarajTV.apk`.
 
-## 1. أجهزة Google TV / Android TV (Xiaomi TV, TCL, Sony Bravia, Chromecast)
-### البناء السحابي بدون Android Studio:
-1. ارفع مجلد المشروع إلى مستودع GitHub.
-2. افتح تبويب **Actions** وشغّل مهمة **Build TFARAJ Google TV & Smart TV APK**.
-3. حمّل ملف **TFARAJ-GoogleTV-APK** (`app-debug.apk`).
+## بناء نسخة Android TV
+1. افتح تبويب **Actions** في GitHub.
+2. شغّل مهمة **Build TFARAJ Android TV APK** أو انتظر تشغيلها بعد رفع تحديث إلى فرع `main`.
+3. حمّل Artifact باسم **TFARAJ-AndroidTV-APK**.
+4. أعد تسمية الملف الناتج إلى `tfarajTV.apk` عند وضعه في صفحة التنزيل.
 
-### التثبيت على التلفاز:
-- **الطريقة الأسهل (Downloader / Send Files to TV)**: انقل ملف `app-debug.apk` للتلفاز وثبّته مباشرة، وسيظهر في شاشة Google TV الرئيسية بفضل أيقونة `tv_banner.png`.
-- **أو عبر ADB من الكمبيوتر**:
+## التثبيت على التلفاز
+- انقل `tfarajTV.apk` إلى التلفاز باستخدام Downloader أو Send Files to TV، ثم ثبّته.
+- أو استخدم ADB من الكمبيوتر:
   `adb connect TV_IP_ADDRESS:5555`
-  `adb install app-debug.apk`
+  `adb install tfarajTV.apk`
 
----
-
-## 2. شاشات LG webOS و Samsung Tizen
-تم تضمين ملفات الإعداد الأصلية لشاشات LG و Samsung داخل مجلدات:
-- `webos/appinfo.json` (لأجهزة LG Smart TV عبر `ares-package`)
-- `tizen/config.xml` (لأجهزة Samsung Tizen TV عبر Tizen Studio)
+ملاحظة: مجلدا Samsung Tizen وLG webOS أُزيلا من هذا المشروع؛ لم تعدا ضمن المنصات المستهدفة.
